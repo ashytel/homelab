@@ -1,0 +1,17 @@
+services:
+  filebrowser:
+    image: filebrowser/filebrowser:latest
+    container_name: filebrowser
+    restart: unless-stopped
+    ports:
+      - "8085:80"
+    volumes:
+      # Files
+      - ~/storage:/srv
+      # Database and config
+      - fb-data:/database
+      - fb-config:/config
+
+volumes:
+  fb-data:
+  fb-config:

@@ -1,0 +1,23 @@
+services:
+  wg-easy:
+    image: ghcr.io/wg-easy/wg-easy:14
+    container_name: wg-easy
+    restart: unless-stopped
+    environment:
+      - LANG=ua
+      - WG_HOST=${WG_HOST:?set WG_HOST in .env}
+      - PASSWORD_HASH=${WG_PASSWORD_HASH:?set WG_PASSWORD_HASH in .env}
+      - PORT=51821
+      - WG_PORT=51820
+      - WG_DEFAULT_DNS=${WG_DEFAULT_DNS:?set WG_DEFAULT_DNS in .env}
+    volumes:
+      - ~/.wg-easy:/etc/wireguard
+    ports:
+      - "51820:51820/udp"  # WireGuard
+      - "51821:51821/tcp"  # Web UI
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+      - net.ipv4.ip_forward=1

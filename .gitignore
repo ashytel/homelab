@@ -1,0 +1,21 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+wg0.conf
+wg0.json
+
+# Service data
+services/npm/data/
+services/npm/letsencrypt/
+services/pihole/etc-pihole/
+
+# Backups and archives
+*.tar.gz
+*.zip
+*.bak
+
+# OS
+.DS_Store
